@@ -10,6 +10,10 @@ RED puts an adjustable deep red filter over your whole screen. That is all it do
 
 Requires Android 8.0 (API 26) or newer.
 
+## ⬇️ Download
+
+**[Download RED.apk](https://github.com/rishi2006-maker/red-screen-filter/releases/latest/download/RED.apk)**. Open this link on your phone, then see the install steps below.
+
 ---
 
 ## Install the APK on your phone
