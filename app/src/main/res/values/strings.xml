@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RED</string>
+
+    <string name="toggle_on">ON</string>
+    <string name="toggle_off">OFF</string>
+    <string name="toggle_description">Red filter</string>
+    <string name="status_on">Filter active</string>
+    <string name="status_off">Filter off</string>
+
+    <string name="intensity">Intensity</string>
+    <string name="intensity_value">%1$d%%</string>
+    <string name="preset_mild">Mild</string>
+    <string name="preset_medium">Medium</string>
+    <string name="preset_strong">Strong</string>
+    <string name="preset_maximum">Maximum</string>
+
+    <string name="schedule">Schedule</string>
+    <string name="schedule_start">Turn on at</string>
+    <string name="schedule_end">Turn off at</string>
+    <string name="schedule_same_time">Start and end times must be different.</string>
+    <string name="schedule_exact_hint">Tap to allow “Alarms &amp; reminders” so the schedule switches exactly on time. Without it, switching may be up to 10 minutes late.</string>
+
+    <string name="permission_title">Permission needed</string>
+    <string name="permission_body">RED needs “Display over other apps” to draw the red filter on top of your screen. Touches always pass through the filter.</string>
+    <string name="permission_button">Grant permission</string>
+    <string name="overlay_unsupported">This device does not allow apps to draw over other apps.</string>
+
+    <string name="channel_name">Red filter</string>
+    <string name="channel_description">Shown while the red filter is on</string>
+    <string name="notification_on_title">Red filter is on</string>
+    <string name="notification_on_text">Tap to adjust</string>
+    <string name="notification_turn_off">Turn off</string>
+    <string name="notification_prompt_title">Scheduled red filter</string>
+    <string name="notification_prompt_text">Tap to turn the red filter on.</string>
+</resources>
