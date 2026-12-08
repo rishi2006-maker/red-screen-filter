@@ -24,6 +24,8 @@
     <string name="permission_title">Permission needed</string>
     <string name="permission_body">RED needs “Display over other apps” to draw the red filter on top of your screen. Touches always pass through the filter.</string>
     <string name="permission_button">Grant permission</string>
+    <string name="permission_restricted">Switch greyed out? Android restricts apps installed from an APK. Open App info, tap ⋮ (top right) → Allow restricted settings, then come back and tap Grant permission.</string>
+    <string name="permission_app_info">Open App info</string>
     <string name="overlay_unsupported">This device does not allow apps to draw over other apps.</string>
 
     <string name="channel_name">Red filter</string>

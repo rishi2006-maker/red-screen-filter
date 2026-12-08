@@ -35,6 +35,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 1. Tap **ON**. Android opens **Display over other apps**. Enable it for RED and press Back.
    The filter turns on automatically.
+   **If the switch is greyed out** (Android 13+ "Restricted setting" for apps installed from an APK):
+   open **Settings → Apps → RED**, tap **⋮** in the top-right corner, choose **Allow restricted settings**
+   and confirm. Then tap **ON** in RED again. The **Open App info** button in RED takes you straight there.
 2. On Android 13+, allow notifications. RED then shows a small "Red filter is on" notification
    with a **Turn off** button. The filter works even if you decline.
 3. If you use the schedule on Android 12+, tap the hint to allow **Alarms & reminders**. The

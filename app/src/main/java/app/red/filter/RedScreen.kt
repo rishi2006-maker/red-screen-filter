@@ -1,6 +1,8 @@
 package app.red.filter
 
+import android.os.Build
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -25,6 +27,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
@@ -86,6 +89,7 @@ fun RedScreen(
     onPickStart: () -> Unit,
     onPickEnd: () -> Unit,
     onGrantOverlay: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onGrantExactAlarm: () -> Unit,
     formatTime: (Int) -> String,
 ) {
@@ -108,7 +112,7 @@ fun RedScreen(
         Spacer(Modifier.height(24.dp))
 
         if (!state.hasOverlayPermission) {
-            PermissionCard(onGrantOverlay)
+            PermissionCard(onGrantOverlay, onOpenAppInfo)
             Spacer(Modifier.height(24.dp))
         }
 
@@ -278,7 +282,7 @@ private fun TimeRow(label: String, time: String, active: Boolean, onClick: () ->
 }
 
 @Composable
-private fun PermissionCard(onGrant: () -> Unit) {
+private fun PermissionCard(onGrant: () -> Unit, onOpenAppInfo: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
@@ -302,6 +306,20 @@ private fun PermissionCard(onGrant: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = DeepRed, contentColor = Color.White),
         ) {
             Text(stringResource(R.string.permission_button))
+        }
+        // Android 13+ blocks this permission for apps sideloaded from an APK until the
+        // user taps "Allow restricted settings" in App info.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.permission_restricted), color = Muted, fontSize = 13.sp)
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = onOpenAppInfo,
+                border = BorderStroke(1.dp, DeepRed),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+            ) {
+                Text(stringResource(R.string.permission_app_info))
+            }
         }
     }
 }

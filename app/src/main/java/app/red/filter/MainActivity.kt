@@ -63,6 +63,7 @@ class MainActivity : ComponentActivity() {
                     onPickStart = { pickTime(prefs.startMinutes) { m -> prefs.startMinutes = m; onScheduleChanged() } },
                     onPickEnd = { pickTime(prefs.endMinutes) { m -> prefs.endMinutes = m; onScheduleChanged() } },
                     onGrantOverlay = ::openOverlaySettings,
+                    onOpenAppInfo = ::openAppInfo,
                     onGrantExactAlarm = ::openExactAlarmSettings,
                     formatTime = ::formatTime,
                 )
@@ -171,6 +172,10 @@ class MainActivity : ComponentActivity() {
             pendingEnable = false
             Toast.makeText(this, R.string.overlay_unsupported, Toast.LENGTH_LONG).show()
         }
+    }
+
+    private fun openAppInfo() {
+        tryStart(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
     }
 
     private fun openExactAlarmSettings() {
